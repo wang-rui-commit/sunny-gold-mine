@@ -1,0 +1,10 @@
+# WorkBuddy 项目本地数据
+.workbuddy/
+
+# 系统 / 编辑器文件
+.DS_Store
+Thumbs.db
+*.swp
+*.tmp
+.vscode/
+.idea/
