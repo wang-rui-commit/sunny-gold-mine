@@ -6,20 +6,20 @@
 <title>像素黄金矿工 · PIXEL GOLD MINER</title>
 <style>
   :root{
-    --ink:#1b2338;
-    --panel:#1a2744;
-    --panel-hi:#2c3f68;
+    --ink:#e8eefc;
+    --panel:#111b30;
+    --panel-hi:#243656;
     --gold:#ffd24a;
     --gold-d:#d99a1e;
     --cream:#fff6dc;
-    --sky:#7fd0ff;
+    --sky:#101a34;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%}
   body{
-    background:#cfe9ff;
+    background:#0b1120;
     background-image:
-      linear-gradient(180deg,#9dd8ff 0%,#d8f0ff 55%,#f6fbff 100%);
+      linear-gradient(180deg,#090e1c 0%,#121c33 55%,#1b2744 100%);
     font-family:"SimHei","Microsoft YaHei","PingFang SC",monospace;
     color:var(--ink);
     display:flex;
@@ -51,17 +51,17 @@
     font-size:clamp(16px,2.6vw,24px);
     letter-spacing:2px;
     font-weight:900;
-    color:#16304f;
-    text-shadow:2px 2px 0 #fff, 4px 4px 0 rgba(22,48,79,.16);
+    color:#ffe394;
+    text-shadow:2px 2px 0 #0b1120, 4px 4px 0 rgba(255,210,74,.18);
   }
-  .title small{color:#e08a14;display:block;font-size:11px;letter-spacing:3px;margin-top:2px}
+  .title small{color:#e8a436;display:block;font-size:11px;letter-spacing:3px;margin-top:2px}
   .hint{
     font-size:12px;
     font-weight:700;
-    color:#35516f;
-    background:#fffdf5;
-    border:3px solid #2b3f63;
-    box-shadow:4px 4px 0 #2b3f63;
+    color:#c4d4ee;
+    background:#16213a;
+    border:3px solid #3a5078;
+    box-shadow:4px 4px 0 #0a1020;
     padding:6px 10px;
     line-height:1.5;
     text-align:right;
@@ -70,12 +70,12 @@
     position:relative;
     width:100%;
     aspect-ratio:4/3;
-    border:5px solid #1e2d4a;
+    border:5px solid #2c3f63;
     box-shadow:
-      0 0 0 5px #fff7e2,
-      0 0 0 10px #1e2d4a,
-      10px 12px 0 rgba(30,45,74,.22);
-    background:#7fd0ff;
+      0 0 0 5px #16213a,
+      0 0 0 10px #2c3f63,
+      10px 12px 0 rgba(0,0,0,.45);
+    background:#101a34;
     overflow:hidden;
   }
   canvas{
@@ -94,28 +94,28 @@
     display:flex;
     align-items:center;
     justify-content:center;
-    background:rgba(14,26,48,.55);
+    background:rgba(6,10,22,.68);
     z-index:5;
   }
   .overlay.hidden{display:none}
   .card{
     width:min(78%, 470px);
-    background:#fff8e6;
-    border:5px solid #1e2d4a;
+    background:#18243e;
+    border:5px solid #3a5078;
     box-shadow:
-      inset 0 0 0 4px #f2c85b,
-      8px 8px 0 rgba(14,26,48,.45);
+      inset 0 0 0 4px #d99a1e,
+      8px 8px 0 rgba(0,0,0,.55);
     padding:22px 24px 20px;
     text-align:center;
   }
   .card h2{
     font-size:clamp(20px,3.2vw,30px);
-    color:#c86a08;
+    color:#ffd24a;
     letter-spacing:3px;
-    text-shadow:2px 2px 0 #fff, 3px 3px 0 #f0b93b;
+    text-shadow:2px 2px 0 #0b1120, 3px 3px 0 #b56506;
     margin-bottom:6px;
   }
-  .card .sub{font-size:12px;color:#4c6280;font-weight:700;letter-spacing:2px;margin-bottom:14px}
+  .card .sub{font-size:12px;color:#9fb3d6;font-weight:700;letter-spacing:2px;margin-bottom:14px}
   .legend{
     display:grid;
     grid-template-columns:repeat(2,1fr);
@@ -123,31 +123,31 @@
     text-align:left;
     font-size:12px;
     font-weight:700;
-    color:#3a4d68;
-    background:#f4e9c9;
-    border:3px dashed #c8a75a;
+    color:#c4d4ee;
+    background:#111b30;
+    border:3px dashed #4b628c;
     padding:10px 12px;
     margin-bottom:16px;
   }
-  .legend b{color:#b56506}
+  .legend b{color:#ffd24a}
   .btn{
     display:inline-block;
     font-family:inherit;
     font-size:15px;
     font-weight:900;
     letter-spacing:2px;
-    color:#fff8e6;
-    background:#e08a14;
-    border:4px solid #1e2d4a;
-    box-shadow:inset -4px -4px 0 #b7680a, 5px 5px 0 #1e2d4a;
+    color:#1a1204;
+    background:#ffc23c;
+    border:4px solid #3a5078;
+    box-shadow:inset -4px -4px 0 #d99a1e, 5px 5px 0 #0a1020;
     padding:9px 26px;
     cursor:pointer;
     transition:transform .06s;
   }
-  .btn:hover{background:#f59c1c}
-  .btn:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 #b7680a,2px 2px 0 #1e2d4a}
-  .stats{font-size:13px;font-weight:800;color:#3a4d68;margin:6px 0 14px;line-height:1.8}
-  .stats span{color:#c86a08}
+  .btn:hover{background:#ffd35e}
+  .btn:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 #d99a1e,2px 2px 0 #0a1020}
+  .stats{font-size:13px;font-weight:800;color:#c4d4ee;margin:6px 0 14px;line-height:1.8}
+  .stats span{color:#ffd24a}
   .footbar{
     width:100%;
     display:flex;
@@ -155,23 +155,23 @@
     align-items:center;
     font-size:11px;
     font-weight:700;
-    color:#4c6280;
+    color:#9fb3d6;
     padding:0 4px;
   }
   .footbar kbd{
     display:inline-block;
-    background:#fffdf5;
-    border:2px solid #2b3f63;
-    box-shadow:2px 2px 0 #2b3f63;
+    background:#16213a;
+    border:2px solid #3a5078;
+    box-shadow:2px 2px 0 #0a1020;
     padding:1px 6px;
     font:inherit;
-    color:#1e2d4a;
+    color:#e8eefc;
     margin:0 2px;
   }
   .sound-btn{
     font:inherit;font-size:11px;font-weight:800;cursor:pointer;
-    background:#fffdf5;border:2px solid #2b3f63;box-shadow:2px 2px 0 #2b3f63;
-    padding:3px 8px;color:#1e2d4a;
+    background:#16213a;border:2px solid #3a5078;box-shadow:2px 2px 0 #0a1020;
+    padding:3px 8px;color:#e8eefc;
   }
   .sound-btn:active{transform:translate(2px,2px);box-shadow:none}
   @media(max-width:640px){
@@ -345,7 +345,7 @@
       y:GROUND_Y+6+((Math.random()*(H-GROUND_Y-8))|0),
       w:Math.random()<.75?1:2,
       h:1,
-      c:Math.random()<.5?'#7a4c2a':'#a57145'
+      c:Math.random()<.5?'#2a1a10':'#3f2919'
     });
   }
   const pebbles=[];
@@ -353,7 +353,7 @@
     pebbles.push({
       x:4+((Math.random()*(W-10))|0),
       y:GROUND_Y+16+((Math.random()*(H-GROUND_Y-20))|0),
-      c:Math.random()<.5?'#8b5e3c':'#6e4526'
+      c:Math.random()<.5?'#4a3120':'#332014'
     });
   }
   const clouds=[
@@ -362,6 +362,16 @@
     {x:240,y:34,s:1.25,v:5.2},
     {x:310,y:20,s:0.85,v:3.8}
   ];
+  // 夜空星星（预生成，带缓慢闪烁相位）
+  const stars=[];
+  for(let i=0;i<48;i++){
+    stars.push({
+      x:(Math.random()*W)|0,
+      y:2+((Math.random()*(GROUND_Y-14))|0),
+      phase:Math.random()*6.28,
+      big:Math.random()<.18
+    });
+  }
 
   // ---------- 物品定义 ----------
   const TYPES = {
@@ -574,67 +584,83 @@
   // ---------- 像素绘制 ----------
   function drawCloud(c){
     const x=Math.round(c.x), y=Math.round(c.y), s=c.s;
-    const B='#ffffff', S='#dceeff';
+    const B='#34466b', S='#263656', H='#5570a0';
     px(x+4*s,y+8*s,28*s,5*s,S);
     px(x+2*s,y+5*s,32*s,5*s,B);
     px(x+7*s,y+1*s,10*s,6*s,B);
     px(x+16*s,y+3*s,12*s,5*s,B);
     px(x+4*s,y+9*s,26*s,2*s,B);
-    px(x+10*s,y+1*s,4*s,1*s,B);
+    // 月光银边
+    px(x+7*s,y+1*s,10*s,1*s,H);
+    px(x+16*s,y+3*s,8*s,1*s,H);
+    px(x+2*s,y+5*s,6*s,1*s,H);
   }
   function drawSky(){
-    // 像素蓝渐变色带
-    const bands=['#5bb8f5','#66c2f8','#74ccfa','#84d5fc','#96ddfd','#aae5fe','#bcebfe'];
+    // 夜空像素渐变色带
+    const bands=['#0b1128','#0e1632','#121c3c','#172347','#1d2b52','#24355e','#2c406b'];
     const bandH=Math.ceil(GROUND_Y/bands.length);
     for(let i=0;i<bands.length;i++) px(0,i*bandH,W,bandH+1,bands[i]);
-    // 太阳
-    px(268,10,14,14,'#fff2a8');
-    px(271,7,8,20,'#ffe46b');
-    px(265,13,20,8,'#ffe46b');
-    px(270,12,10,10,'#fff6bd');
-    px(263,4,2,2,'#fff6bd'); px(285,4,2,2,'#fff6bd');
-    px(261,20,2,2,'#fff6bd'); px(287,20,2,2,'#fff6bd');
-    px(276,1,2,2,'#fff6bd'); px(276,31,2,2,'#fff6bd');
+    // 星星
+    for(const st of stars){
+      const tw=Math.sin(game.timer*2.2+st.phase);
+      ctx.globalAlpha = tw>0.2 ? .9 : .35;
+      px(st.x,st.y,1,1, st.big?'#fff3c4':'#c9dcff');
+      if(st.big && tw>0.6){
+        px(st.x-1,st.y,1,1,'#7f9bd0'); px(st.x+1,st.y,1,1,'#7f9bd0');
+        px(st.x,st.y-1,1,1,'#7f9bd0'); px(st.x,st.y+1,1,1,'#7f9bd0');
+      }
+    }
+    ctx.globalAlpha=1;
+    // 月亮 + 柔和月晕
+    ctx.globalAlpha=.12; px(260,2,32,32,'#8fb6ff'); ctx.globalAlpha=1;
+    ctx.globalAlpha=.10; px(265,7,22,22,'#cfe0ff'); ctx.globalAlpha=1;
+    px(270,11,12,12,'#fff2bf');
+    px(268,13,16,8,'#fff2bf');
+    px(271,9,10,16,'#fff2bf');
+    px(272,12,8,8,'#fff9d9');
+    px(273,15,3,2,'#e5d29a'); // 环形山
+    px(277,19,2,2,'#e5d29a');
+    px(270,18,2,1,'#e5d29a');
     for(const c of clouds) drawCloud(c);
-    // 远山
+    // 远山（夜色剪影）
     for(let x=0;x<W;x++){
       const h1=12+Math.round(Math.sin(x*.032)*5+Math.sin(x*.011+1)*4);
-      px(x,GROUND_Y-h1,1,h1,'#7ec4a8');
+      px(x,GROUND_Y-h1,1,h1,'#243c4d');
       const h2=7+Math.round(Math.sin(x*.045+2.2)*3+Math.cos(x*.018)*3);
-      px(x,GROUND_Y-h2,1,h2,'#5eaa8c');
+      px(x,GROUND_Y-h2,1,h2,'#192d3b');
     }
-    // 草皮
-    px(0,GROUND_Y,W,4,'#68b848');
-    px(0,GROUND_Y+4,W,3,'#4a9236');
+    // 草皮（暗绿）
+    px(0,GROUND_Y,W,4,'#2e5a3a');
+    px(0,GROUND_Y+4,W,3,'#1e4029');
     for(let x=2;x<W;x+=7){
-      px(x,GROUND_Y-2,2,2,'#7ccf58');
-      if((x*7)%3===0) px(x+2,GROUND_Y-1,1,1,'#a5e77c');
+      px(x,GROUND_Y-2,2,2,'#3d774a');
+      if((x*7)%3===0) px(x+2,GROUND_Y-1,1,1,'#5b9c62');
     }
   }
   function drawDirt(){
-    // 分层泥土
+    // 分层泥土（暗色地下）
     const layers=[
-      {y:GROUND_Y+7, h:46, c:'#c88c52'},
-      {y:GROUND_Y+53,h:52, c:'#b57843'},
-      {y:GROUND_Y+105,h:H-GROUND_Y-105, c:'#9e6638'}
+      {y:GROUND_Y+7, h:46, c:'#5c3a24'},
+      {y:GROUND_Y+53,h:52, c:'#4a2e1c'},
+      {y:GROUND_Y+105,h:H-GROUND_Y-105, c:'#382216'}
     ];
     for(const l of layers) px(0,l.y,W,l.h,l.c);
-    // 土层分界高光
-    px(0,GROUND_Y+52,W,2,'#a96d3b');
-    px(0,GROUND_Y+104,W,2,'#8a562d');
+    // 土层分界
+    px(0,GROUND_Y+52,W,2,'#3b2517');
+    px(0,GROUND_Y+104,W,2,'#2a1a10');
     for(const s of dirtSpecks) px(s.x,s.y,s.w,s.h,s.c);
     for(const p of pebbles){
       px(p.x,p.y,3,2,p.c);
-      px(p.x+1,p.y-1,1,1,'#a97b55');
+      px(p.x+1,p.y-1,1,1,'#6b4b32');
     }
     // 地下岩层小装饰
-    px(26,120,10,3,'#7d5030'); px(28,118,6,2,'#91613b');
-    px(280,180,12,4,'#7d5030'); px(283,178,6,2,'#91613b');
+    px(26,120,10,3,'#2c1a10'); px(28,118,6,2,'#3d2718');
+    px(280,180,12,4,'#2c1a10'); px(283,178,6,2,'#3d2718');
   }
   function drawMiner(){
     const x=138, y=GROUND_Y-22 + (game.minerPull>0?1:0);
     // 影子
-    px(x+2,GROUND_Y-1,22,2,'#3a7a2c');
+    px(x+2,GROUND_Y-1,22,2,'#16331f');
     // 腿 / 靴子
     px(x+6,y+16,5,6,'#2f5a9e'); px(x+15,y+16,5,6,'#2f5a9e');
     px(x+5,y+21,7,2,'#4a321f'); px(x+14,y+21,7,2,'#4a321f');
@@ -661,6 +687,10 @@
     px(x+8,y-4,10,3,'#e85b4c');
     px(x+6,y+1,17,2,'#b83a2e');
     px(x+10,y-3,3,1,'#ff8d7e');
+    // 矿灯（夜里照亮）
+    ctx.globalAlpha=.14; px(x+17,y-4,14,12,'#ffe97a'); ctx.globalAlpha=1;
+    px(x+19,y-1,3,3,'#59667c');
+    px(x+20,y-1,2,2,'#fff3a8');
     // 绞盘支架
     px(PIVOT.x-4,PIVOT.y-2,8,6,'#6a7486');
     px(PIVOT.x-3,PIVOT.y-1,6,4,'#9aa5b8');
@@ -691,7 +721,13 @@
     x=Math.round(x); y=Math.round(y);
     const r=it.r;
     // 阴影
-    px(x-r+1,y+r-1,r*2-1,2,'rgba(50,28,12,.32)');
+    px(x-r+1,y+r-1,r*2-1,2,'rgba(8,4,2,.45)');
+    // 夜色下宝物微光
+    if(it.kind.startsWith('gold') || it.kind==='diamond'){
+      ctx.globalAlpha=.13;
+      px(x-r-3,y-r-3,r*2+6,r*2+6, it.kind==='diamond'?'#7de8ff':'#ffd24a');
+      ctx.globalAlpha=1;
+    }
     if(it.kind.startsWith('gold')){
       // 不规则金块像素轮廓
       const dark='#b8770a', mid='#f2b41b', light='#ffe066', hi='#fff6b8';
@@ -720,14 +756,14 @@
       px(x-4,y-r+2,2,2,light);
       if(Math.sin(game.timer*7+it.phase)>0.6) px(x+3,y-r-1,1,1,'#ffffff');
     } else if(it.kind.startsWith('rock')){
-      const dark='#5b616e', mid='#8a919e', light='#b2b9c4';
+      const dark='#3b424f', mid='#5c6473', light='#7d8798';
       px(x-r+2,y-r,  r*2-5,2,dark);
       px(x-r,  y-r+3,r*2,  r*2-6,dark);
       px(x-r+2,y+r-2,r*2-4,2,dark);
       px(x-r+2,y-r+2,r*2-4,r*2-4,mid);
       px(x-r+2,y-r+2,r*2-8,Math.max(2,r-2),light);
-      px(x+r-4,y+1,2,2,'#6d7482');
-      px(x-2,y+3,3,1,'#6d7482');
+      px(x+r-4,y+1,2,2,'#454d5c');
+      px(x-2,y+3,3,1,'#454d5c');
     } else if(it.kind==='bag'){
       const dark='#8c5a24', mid='#c68a3c', light='#e6b15e';
       px(x-3,y-r-1,6,2,'#a06b2c');
@@ -752,8 +788,8 @@
   }
   function drawHUD(){
     // 顶部像素面板
-    px(0,0,W,20,'#1a2744');
-    px(0,20,W,2,'#0e162b');
+    px(0,0,W,20,'#0c1428');
+    px(0,20,W,2,'#060b16');
     // 金币图标
     px(6,5,9,9,'#c78a12'); px(7,6,7,7,'#ffd24a'); px(8,7,2,2,'#fff6b8');
     drawText('SCORE',18,3,1,'#9fb3d6');

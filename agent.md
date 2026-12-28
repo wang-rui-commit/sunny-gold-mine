@@ -8,7 +8,7 @@
 - **类型**：单文件、零依赖的 8-bit 像素风网页小游戏
 - **主文件**：`index.html`（HTML + CSS + JavaScript 全部内嵌）
 - **玩法**：经典黄金矿工——钩爪左右摆动，放钩抓取地下的金块、钻石、钱袋，避开石头与炸药，在限时内达到目标分数过关。
-- **视觉**：蓝天白云、太阳、远山、草地、分层泥土、像素矿工、自绘 5×7 点阵字体、Web Audio 合成 8-bit 音效。
+- **视觉**：暗色夜空主题——深蓝夜空、闪烁星星、月亮与月晕、夜云、远山剪影、暗绿草皮、深色分层泥土、戴矿灯的像素矿工、宝物微光、自绘 5×7 点阵字体、Web Audio 合成 8-bit 音效。
 
 ## 2. 运行方式
 
@@ -54,7 +54,7 @@
 - **坐标系**：原点在左上角。地面线 `GROUND_Y = 72`，绞盘支点 `PIVOT = (162, 68)`，钩爪角度以竖直向下为 0°，摆动范围 ±1.28 rad（约 ±73°）。
 - **状态机**：`game.state` ∈ `MENU | PLAYING | PAUSED | CLEAR | OVER`；钩爪 `hook.mode` ∈ `SWING | EXTEND | RETRACT`。
 - **主循环**：`requestAnimationFrame` + `dt`（上限 0.05s），拆分为 `update(dt)` 与 `render()`。
-- **渲染顺序**：天空（含缓慢飘动的白云、太阳、远山、草皮）→ 分层泥土（静态颗粒/石子预生成，不闪烁）→ 物品（按 y 排序）→ 矿工 → 钩爪与携带物 → 粒子/飘字 → 顶部 HUD → 暂停/闪白特效。
+- **渲染顺序**：夜空（含闪烁星星、月亮与月晕、缓慢飘动的夜云、远山剪影、草皮）→ 分层泥土（静态颗粒/石子预生成，不闪烁）→ 物品（按 y 排序，金块/钻石带微光）→ 矿工（含矿灯）→ 钩爪与携带物 → 粒子/飘字 → 顶部 HUD → 暂停/闪白特效。
 - **字体**：`FONT` 中的 5×7 点阵字模，`drawText()` 逐像素绘制，无外部字体或 CDN 依赖。
 - **音效**：`tone()` / `noise()` 基于 Web Audio API 合成方波/三角波/噪声，首次用户交互时初始化 `AudioContext`；`SFX` 集合集中管理各事件音效。
 
@@ -63,8 +63,8 @@
 - **调难度**：修改顶部常量 `LEVEL_TIME`、`SWING_SPEED`、`EXTEND_SPEED`、`BASE_RETRACT`、`goalFor()`，或 `spawnLevel()` 中的 `counts` 表。
 - **改物品属性**：编辑 `TYPES`（半径 `r`、价值 `value`、重量 `weight`），并同步 `drawItem()` 中的像素绘制分支。
 - **加新道具**：在 `TYPES` 增加条目 → 在 `spawnLevel()` 的 `counts` 中加入 → 在 `drawItem()` 增加绘制分支 → 在 `catchItem()` 处理特殊效果。
-- **换配色**：天空色带在 `drawSky()` 的 `bands`，泥土色在 `drawDirt()` 的 `layers`，UI 主题色在 `<style>` 的 `:root` 变量。
-- **改背景装饰**：云朵初始位置/速度在 `clouds`，静态泥土纹理在 `dirtSpecks` / `pebbles`（初始化时随机生成一次）。
+- **换配色**：夜空色带在 `drawSky()` 的 `bands`，泥土色在 `drawDirt()` 的 `layers`，云色在 `drawCloud()`，UI 主题色在 `<style>` 的 `:root` 与各部分样式（当前为暗色主题）。
+- **改背景装饰**：星星在 `stars`（数量/大小/闪烁相位），云朵初始位置/速度在 `clouds`，静态泥土纹理在 `dirtSpecks` / `pebbles`（初始化时随机生成一次）。
 
 ## 7. 项目约定
 
